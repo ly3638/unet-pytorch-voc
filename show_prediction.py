@@ -19,12 +19,13 @@ print("道路预测可视化完成！") """
 from PIL import Image
 import numpy as np
 import os
-
+image_id = "21009_02"
+#VOCdevkit/VOC2007/SegmentationClass/image_2687.png
 # 真实标签路径
-gt_path = "VOCdevkit/VOC2007/SegmentationClass/image_2687.png"
+gt_path =f"/home/featurize/data/DeepGlobe_VOC_3078/VOC2007/SegmentationClass/{image_id}.png"
 
 # 模型预测结果路径
-pred_path = "miou_out/detection-results/image_2687.png"
+pred_path = f"miou_out/deepglobe_vgg16_unet_50/detection-results/{image_id}.png"
 
 """ # 分别读取图片
 gt = np.array(Image.open(gt_path))
@@ -59,6 +60,6 @@ result[gt & ~pred] = [255, 0, 0]
 # 误检：蓝色
 result[~gt & pred] = [0, 0, 255]
 
-Image.fromarray(result).save("road_comparison.png")
+Image.fromarray(result).save("road_deepglobe_comparison1.png")
 
-print("对比图已保存：road_comparison.png")
+print("对比图已保存：road_deepglobe_comparison1.png")
