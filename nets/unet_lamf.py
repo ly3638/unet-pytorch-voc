@@ -5,7 +5,7 @@ mode: lite (one scale), multi (uniform 3-scale), adaptive (spatial scale weights
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from nets.unet import Unet as unet
+from nets.unet import Unet as BaseUnet
 
 
 class LAMFUp(nn.Module):
