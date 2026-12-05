@@ -4,7 +4,7 @@ from PIL import Image
 from tqdm import tqdm
 
 #from unet import Unet
-from deeplabv3plus import DeepLabV3Plus
+from deeplabv3plus import Unet
 from utils.utils_metrics import compute_mIoU, show_results
 
 '''
